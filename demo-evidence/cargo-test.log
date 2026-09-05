@@ -1,0 +1,28 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running unittests src/lib.rs (z-trusted-quote/target/debug/deps/z_trusted_quote-a200eb1faafb9336)
+
+running 13 tests
+test deals::tests::history_rejects_zero_limit ... ok
+test deals::tests::non_wasm_returns_err ... ok
+test pricing::tests::math_matches_hand_computation ... ok
+test deals::tests::rejects_smuggled_margin_override ... ok
+test pricing::tests::rejects_bad_requests ... ok
+test pricing::tests::retotal_tolerance_behaviour ... ok
+test pricing::tests::usd_rate_is_identity ... ok
+test quote::tests::non_wasm_returns_err ... ok
+test quote::tests::rejects_bad_sku_qty_currency ... ok
+test quote::tests::rejects_non_json ... ok
+test quote::tests::rejects_smuggled_cost_fields ... ok
+test pricing::tests::rejects_corrupt_cost_basis ... ok
+test tests::contract_version_is_semver ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests z_trusted_quote
+
+running 1 test
+test src/lib.rs - __export_trusted_quote_impl (line 47) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+exit=0

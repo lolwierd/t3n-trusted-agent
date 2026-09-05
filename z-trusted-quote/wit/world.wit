@@ -1,0 +1,56 @@
+/// z-trusted-quote WIT world — confidential B2B quote desk.
+///
+/// The tenant seals its private cost basis + margin rules in the `secrets`
+/// KV map. An agent sends only `{ sku, qty, currency }`; the contract reads
+/// the sealed cost, fetches a live FX rate over plain `http`, and returns a
+/// client price — the cost basis never crosses the WIT boundary.
+///
+/// Imports (the contract's entire capability set — no manifest):
+///   - tenant-context: tenant DID (map paths), cluster timestamp (expiry)
+///   - logging:        info / error lines (never log costs or secrets)
+///   - kv-store:       `secrets` map (cost basis) + `deals` map (audit ledger)
+///   - http:           live FX rates from open.er-api.com (no key, no PII)
+///
+/// Note: no `http-with-placeholders` — this contract neither sends nor
+/// receives PII, so it deliberately does not opt into that capability.
+/// Outbound egress to open.er-api.com is authorized per-call by the calling
+/// user's grant (see agent-demo.ts), not by this file.
+package z:trusted-quote@0.1.0;
+
+world trusted-quote {
+    import host:tenant/tenant-context@1.0.0;
+    import host:interfaces/logging@2.1.0;
+    import host:interfaces/kv-store@2.1.0;
+    import host:interfaces/http@2.1.0;
+
+    export contracts;
+}
+
+interface contracts {
+    /// Standard 3-field envelope used by all contracts callable from the node.
+    /// `input`        — JSON-serialized request payload specific to the function.
+    /// `user-profile` — always None for tenant contracts (hardcoded at dispatch).
+    /// `context`      — JSON-serialized DynamicContext (node-minted, trusted).
+    record generic-input {
+        input:        option<list<u8>>,
+        user-profile: option<list<u8>>,
+        context:      option<list<u8>>,
+    }
+
+    /// Price a SKU without revealing the sealed cost basis.
+    /// Input  (JSON): { sku, qty, currency }
+    /// Output (JSON): { quote_id, sku, qty, unit_price, total, currency,
+    ///                  fx_rate, fx_base, expires_at }
+    get-quote: func(req: generic-input) -> result<list<u8>, string>;
+
+    /// Re-validate a quote inside the enclave and record the deal.
+    /// Input  (JSON): { quote_id, sku, qty, unit_price, total, currency, buyer_ref }
+    /// Output (JSON): { deal_id, quote_id, status }
+    accept-quote: func(req: generic-input) -> result<list<u8>, string>;
+
+    /// List recorded deals (most-recently-written first, best effort).
+    /// Input  (JSON): { limit }
+    /// Output (JSON): { deals: [{ deal_id, quote_id, sku, qty, unit_price,
+    ///                            total, currency, buyer_ref, recorded_at }] }
+    deal-history: func(req: generic-input) -> result<list<u8>, string>;
+}

@@ -1,0 +1,12 @@
+
+> my-t3n-app@1.0.0 demo:dry
+> tsx agent-demo.ts --dry-run
+
+[dry-run] tenant script : z:<tid>:quote-desk
+[dry-run] grant         : functions get-quote,accept-quote,deal-history | hosts open.er-api.com
+[dry-run] get-quote     : {"quote_id":"Q-1725638400-7","sku":"WIDGET-01","qty":4,"unit_price":"10.58","total":"42.32","currency":"EUR","fx_rate":"0.920000","fx_base":"USD","expires_at":1725642000}
+[dry-run] accept-quote  : {"deal_id":"D-1725638400-7","quote_id":"Q-1725638400-7","status":"recorded"}
+[dry-run] deal-history  : {"deals":[{"deal_id":"D-1725638400-7","quote_id":"Q-1725638400-7","status":"recorded","sku":"WIDGET-01","qty":4,"unit_price":"10.58","total":"42.32","currency":"EUR","fx_rate":"0.920000","fx_base":"USD","expires_at":1725642000,"buyer_ref":"acme-corp"}]}
+[dry-run] hygiene check : rejected smuggled fields: unit_cost_usd
+[dry-run] OK — flow verified against fixtures (run `npm run demo` with keys for live TEE)
+exit=0

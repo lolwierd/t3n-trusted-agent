@@ -1,0 +1,3 @@
+Missing T3N_API_KEY. Claim one at https://go.terminal3.io/adk-community, then:
+  export T3N_API_KEY="<the key you copied from the claim page>"
+exit=1
